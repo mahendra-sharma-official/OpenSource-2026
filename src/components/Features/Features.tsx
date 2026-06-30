@@ -39,7 +39,7 @@ export default function Features() {
                 <div className="content-show">
                   <h4><i className="fa fa-pencil"></i>All Courses</h4>
                 </div>
-                <div className={isHovered===1 ? 'content-hide-2':"slide-2"}>
+                <div className={isHovered===1 ? "slide-2" : 'content-hide-2'}>
                   <p>
                     As we assure plan , design, solve and create in our name. We
                     are offering various courses, bootcamps and workshops free
