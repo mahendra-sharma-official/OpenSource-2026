@@ -23,6 +23,7 @@ import Footer from './components/Footer/Footer'
 import { useEffect } from 'react'
 
 const scrollToSection = (sectionDataAttribute:string) => {
+  if(!sectionDataAttribute) return;
   const element = document.querySelector(`[data-section="${sectionDataAttribute}"]`);
   if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -31,10 +32,17 @@ const scrollToSection = (sectionDataAttribute:string) => {
 
 function App({moveToSection}:{moveToSection:string}) {
   useEffect(()=>{
-    window.onload = () => {
+    const element = document.querySelector(`[data-section="${moveToSection}"]`);
+    
+    if (element) {
       scrollToSection(moveToSection);
+    } else {
+      const timer = setTimeout(() => {
+        scrollToSection(moveToSection);
+      }, 100);
+      return () => clearTimeout(timer);
     }
-  },[])
+  },[moveToSection])
   return (
     <>
       <Navbar />
